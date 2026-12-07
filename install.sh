@@ -10,11 +10,11 @@ install_release() {
     *) echo "Se necesita un Linux de 64 bits para amd64 o arm64." >&2; return 1 ;;
   esac
   case "$arch" in
-    amd64) digest=ff258166ee570e2234e2a57c904bda9233903254fc326fee9ccb9cc6c87e235c ;;
-    arm64) digest=f5c1e2302e74b0789d82822295bf414a1aaf7310fbf41a80ec025ec9853e69fd ;;
+    amd64) digest=b23c98b5944e52041d177a6c460775df0e64bbcdf88636fea09013d364740bd8 ;;
+    arm64) digest=744d277622fbcd7cf229c911a547cf8f9c35b96313cfee4de9b876472240132b ;;
     *) echo "Esta versión no incluye Linux $arch." >&2; return 1 ;;
   esac
-  release_url=https://github.com/gjuc-momo/thespotcloud-downloads/releases/download/v0.1.16
+  release_url=https://github.com/gjuc-momo/thespotcloud-downloads/releases/download/v0.2.1
   work="$(mktemp -d)"
   trap 'rm -rf "$work"' EXIT
   trap 'exit 1' HUP INT TERM
